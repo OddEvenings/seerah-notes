@@ -1,0 +1,9 @@
+# Seerah Guided Notes (Grades 3–4)
+
+Interactive guided notes on the life of the Prophet ﷺ that students fill in while we go through each part of the Seerah in class. Each page has word banks, a "Check my answers" button, and saves answers in the student's own browser only.
+
+| Page | Topic |
+|---|---|
+| `web/hamzah-umar.html` | Hamzah and Umar accept Islam, and the Muslims pray openly at the Ka'bah |
+
+Sources: *The Sealed Nectar* (al-Mubarakpuri) and *Zad al-Ma'ad* (Ibn al-Qayyim), authentic reports only. Answer keys are kept privately by the teacher and are not in this repository.

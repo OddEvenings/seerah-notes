@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamzah and Umar Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&family=Amiri&display=swap">
+<style>/* Layout: one calm reading column like a worksheet, green section bands, gold word banks, a sticky check bar at the bottom */
+:root {
+  --bg: #f5f8f6; --paper: #ffffff; --ink: #1d2a26; --muted: #5b6b66; --line: #cfdcd6;
+  --accent: #2f6f5e; --accent-ink: #ffffff; --gold: #c98f1f; --gold-bg: #fff7e6;
+  --good: #1f8a4c; --good-bg: #e6f6ec; --fix: #c2560f; --fix-bg: #fff0e3;
+  --display: "Fredoka", "Trebuchet MS", sans-serif;
+  --body: "Andika", "Segoe UI", system-ui, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121916; --paper: #1a2420; --ink: #e5eeea; --muted: #9db0a9; --line: #33443e;
+  --accent: #5cb39a; --accent-ink: #0d1613; --gold: #e2b04f; --gold-bg: #2a2416;
+  --good: #5fd08f; --good-bg: #16301f; --fix: #f0995a; --fix-bg: #33210f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121916; --paper: #1a2420; --ink: #e5eeea; --muted: #9db0a9; --line: #33443e;
+  --accent: #5cb39a; --accent-ink: #0d1613; --gold: #e2b04f; --gold-bg: #2a2416;
+  --good: #5fd08f; --good-bg: #16301f; --fix: #f0995a; --fix-bg: #33210f; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.9; margin: 0; padding-inline: 16px; padding-block: 24px 120px }
+.sheet { max-width: 46rem; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 4vw, 36px) }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: end; border-bottom: 3px solid var(--accent); padding-bottom: 12px }
+h1 { font-family: var(--display); font-weight: 600; color: var(--accent); font-size: clamp(1.8rem, 5vw, 2.3rem); line-height: 1.1; margin: 0; text-wrap: balance }
+.sub { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0 }
+.name { display: flex; gap: 8px; align-items: center; font-weight: 700 }
+.name input { font: inherit; font-weight: 400; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); width: 12rem; max-width: 60vw; padding: 2px 4px }
+.intro { color: var(--muted); font-size: 1rem; margin: 14px 0 0 }
+.pbuh { font-family: var(--arabic); font-size: 1.2em; line-height: 1 }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--accent-ink); background: var(--accent); border-radius: 8px; padding: 4px 14px; margin: 28px 0 10px; line-height: 1.5 }
+.bank { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; border: 2px dashed var(--gold); background: var(--gold-bg); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; line-height: 1.4 }
+.bank-label { font-weight: 700; margin-right: 4px }
+.chip { padding: 1px 10px; border-radius: 999px; border: 1px solid var(--gold); font-size: 1rem; transition: opacity .2s }
+.chip.used { opacity: .45; text-decoration: line-through }
+ol.items { padding-left: 1.8rem; margin: 0; display: grid; gap: 10px }
+ol.items li::marker { font-family: var(--display); color: var(--accent); font-weight: 600 }
+input.blank { font: inherit; font-weight: 700; color: var(--accent); background: transparent; border: 0; border-bottom: 2px solid var(--ink); border-radius: 4px 4px 0 0; padding: 0 4px; margin: 0 3px; text-align: center; max-width: 100%; transition: background .2s }
+input.blank:focus, .name input:focus, textarea:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 2px }
+.blank.right { background: var(--good-bg); border-bottom-color: var(--good); color: var(--good) }
+.blank.wrong { background: var(--fix-bg); border-bottom-color: var(--fix); color: var(--fix) }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 8px }
+.stage { border: 2px solid var(--accent); border-radius: 10px; padding: 6px 10px; line-height: 1.7; min-width: 0 }
+.stage .num { display: block; font-family: var(--display); font-weight: 600; color: var(--accent) }
+.hint { color: var(--muted); font-size: 1rem; margin: 0 0 6px }
+.order { display: grid; gap: 8px }
+.ord { display: flex; gap: 12px; align-items: center; line-height: 1.5 }
+select.sel { font: inherit; font-weight: 700; color: var(--accent); background: var(--paper); border: 2px solid var(--ink); border-radius: 8px; padding: 2px 6px; flex: none }
+select.sel.right { background: var(--good-bg); border-color: var(--good) }
+select.sel.wrong { background: var(--fix-bg); border-color: var(--fix) }
+textarea { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; line-height: 1.6; resize: vertical }
+.src { color: var(--muted); font-size: .9rem; text-align: center; margin: 28px 0 0 }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center }
+.bar button { font-family: var(--display); font-weight: 600; font-size: 1.05rem; border-radius: 999px; padding: 8px 20px; cursor: pointer; border: 2px solid var(--accent) }
+.btn-main { background: var(--accent); color: var(--accent-ink) }
+.btn-ghost { background: transparent; color: var(--accent) }
+.bar button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.status { font-weight: 700; min-width: 0; text-align: center }
+.status.good { color: var(--good) } .status.fix { color: var(--fix) }
+.progress { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+.mc { display: grid; gap: 6px; margin-top: 6px }
+.opt { display: flex; gap: 10px; align-items: center; border: 2px solid var(--line); border-radius: 10px; padding: 4px 12px; line-height: 1.5; cursor: pointer }
+.opt input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none }
+.opt:has(input:checked) { border-color: var(--accent) }
+.mc.right .opt:has(input:checked) { background: var(--good-bg); border-color: var(--good); color: var(--good) }
+.mc.wrong .opt:has(input:checked) { background: var(--fix-bg); border-color: var(--fix); color: var(--fix) }
+.quotes { display: grid; gap: 4px; border: 2px dashed var(--gold); background: var(--gold-bg); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; line-height: 1.5 }
+textarea.think { margin-bottom: 12px }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Hamzah and Umar Accept Islam</h1>
+      <p class="sub">Guided Notes · Two brave men become Muslim, and the believers pray openly at the Ka'bah</p>
+    </div>
+    <label class="name" for="student-name">Name <input id="student-name" type="text" autocomplete="off"></label>
+  </header>
+  <p class="intro">Type your answer in each blank. Use the word bank to help you. When you finish, press <b>Check my answers</b>. Green means correct. Orange means try again. <span class="pbuh">ﷺ</span> means “peace and blessings of Allah be upon him.”</p>
+<section class="part"><h2>Part 1: Hamzah Stands Up for His Nephew</h2><div class="bank"><span class="bank-label">Word bank</span><span class="chip" data-word="uncle">uncle</span><span class="chip" data-word="religion">religion</span><span class="chip" data-word="nephew">nephew</span><span class="chip" data-word="hunting">hunting</span><span class="chip" data-word="sixth">sixth</span><span class="chip" data-word="strength">strength</span><span class="chip" data-word="silent">silent</span><span class="chip" data-word="Safa">Safa</span><span class="chip" data-word="Ka&#x27;bah">Ka&#x27;bah</span></div><ol class="items" start="1">
+<li>In the <input class="blank" id="b1" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 1" data-ok="[&quot;sixth&quot;, &quot;6th&quot;, &quot;6&quot;]" style="width:8ch"> year of Prophethood, two strong men of Makkah became Muslim: Hamzah and Umar.</li>
+<li>Hamzah ibn Abdul-Muttalib was the Prophet <span class="pbuh">ﷺ</span>'s <input class="blank" id="b2" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 2" data-ok="[&quot;uncle&quot;]" style="width:8ch">.</li>
+<li>One day near the hill of <input class="blank" id="b3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 3" data-ok="[&quot;safa&quot;, &quot;assafa&quot;, &quot;assafa&quot;]" style="width:7ch">, Abu Jahl insulted the Prophet <span class="pbuh">ﷺ</span> and hurt him. The Prophet <span class="pbuh">ﷺ</span> stayed <input class="blank" id="b4" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 4" data-ok="[&quot;silent&quot;, &quot;quiet&quot;]" style="width:9ch"> and did not say a word back.</li>
+<li>Hamzah was coming home from <input class="blank" id="b5" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 5" data-ok="[&quot;hunting&quot;, &quot;hunt&quot;]" style="width:10ch">, with his bow on his shoulder. A servant girl who saw everything told him what happened.</li>
+<li>Hamzah went straight to the <input class="blank" id="b6" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 6" data-ok="[&quot;kabah&quot;, &quot;kabah&quot;, &quot;kaaba&quot;, &quot;kaba&quot;, &quot;kabaa&quot;]" style="width:9ch">, where Abu Jahl sat with the men of Quraysh, and told him off in front of everyone.</li>
+<li>Hamzah said, “You insult him? I follow his <input class="blank" id="b7" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 7" data-ok="[&quot;religion&quot;, &quot;deen&quot;, &quot;din&quot;]" style="width:11ch"> too!”</li>
+<li>Abu Jahl told his friends to leave Hamzah alone. He admitted, “I did insult his <input class="blank" id="b8" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 8" data-ok="[&quot;nephew&quot;]" style="width:9ch"> badly.”</li>
+<li>Hamzah was first angry for his family, but Allah made his faith pure. He became a great source of <input class="blank" id="b9" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 9" data-ok="[&quot;strength&quot;]" style="width:11ch"> for Islam.</li>
+</ol></section>
+<section class="part"><h2>Part 2: The Prophet&#x27;s Du&#x27;a and Umar</h2><div class="bank"><span class="bank-label">Word bank</span><span class="chip" data-word="Umar">Umar</span><span class="chip" data-word="du&#x27;a">du&#x27;a</span><span class="chip" data-word="Hijjah">Hijjah</span><span class="chip" data-word="courage">courage</span><span class="chip" data-word="al-As">al-As</span><span class="chip" data-word="enemy">enemy</span><span class="chip" data-word="firm">firm</span><span class="chip" data-word="three">three</span><span class="chip" data-word="Abu Jahl">Abu Jahl</span></div><ol class="items" start="9">
+<li>Before Islam, Umar ibn al-Khattab was a man of great <input class="blank" id="b10" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 10" data-ok="[&quot;courage&quot;, &quot;bravery&quot;]" style="width:10ch">. People in Makkah feared and respected him, and he was an <input class="blank" id="b11" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 11" data-ok="[&quot;enemy&quot;, &quot;opponent&quot;]" style="width:8ch"> of Islam.</li>
+<li>The Prophet <span class="pbuh">ﷺ</span> raised his hands and made <input class="blank" id="b12" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 12" data-ok="[&quot;dua&quot;, &quot;dua&quot;, &quot;duaa&quot;, &quot;dua&quot;]" style="width:7ch">: “O Allah, give strength to Islam through one of the two men You love more: Umar ibn al-Khattab or <input class="blank" id="b13" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 13" data-ok="[&quot;abujahl&quot;, &quot;abujahal&quot;, &quot;abujahl&quot;]" style="width:11ch">.”</li>
+<li>Allah answered his du'a, and <input class="blank" id="b14" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 14" data-ok="[&quot;umar&quot;]" style="width:7ch"> became Muslim.</li>
+<li>Umar became Muslim only <input class="blank" id="b15" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 15" data-ok="[&quot;three&quot;, &quot;3&quot;]" style="width:8ch"> days after Hamzah, in the month of Dhul-<input class="blank" id="b16" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 16" data-ok="[&quot;hijjah&quot;, &quot;hijja&quot;, &quot;hijah&quot;]" style="width:9ch">.</li>
+<li>Quraysh were so angry that a huge crowd came to Umar's house to hurt him. A leader named <input class="blank" id="b17" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 17" data-ok="[&quot;alas&quot;, &quot;as&quot;, &quot;alaas&quot;, &quot;aas&quot;]" style="width:8ch"> ibn Wa'il said, “Nobody will harm him. I protect him,” and the crowd went home.</li>
+<li>Umar did not give up. He stayed <input class="blank" id="b18" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 18" data-ok="[&quot;firm&quot;, &quot;strong&quot;]" style="width:7ch"> in his faith, even when his life was in danger.</li>
+</ol></section>
+<section class="part"><h2>Part 3: Praying Openly at the Ka&#x27;bah</h2><div class="bank"><span class="bank-label">Word bank</span><span class="chip" data-word="openly">openly</span><span class="chip" data-word="wealth">wealth</span><span class="chip" data-word="secret">secret</span><span class="chip" data-word="Faruq">Faruq</span><span class="chip" data-word="afraid">afraid</span><span class="chip" data-word="tawaf">tawaf</span><span class="chip" data-word="strong">strong</span></div><ol class="items" start="15">
+<li>Before Umar became Muslim, the believers worshipped Allah in <input class="blank" id="b19" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 19" data-ok="[&quot;secret&quot;]" style="width:9ch">, inside their homes.</li>
+<li>After Umar became Muslim, they gathered and prayed <input class="blank" id="b20" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 20" data-ok="[&quot;openly&quot;, &quot;publicly&quot;]" style="width:9ch"> at the Ka'bah. The Muslims felt happy, and Quraysh began to feel <input class="blank" id="b21" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 21" data-ok="[&quot;afraid&quot;, &quot;scared&quot;, &quot;worried&quot;]" style="width:9ch">.</li>
+<li>Ibn Mas'ud said the Muslims could never pray at the Ka'bah until Umar became Muslim. He also said, “We have been <input class="blank" id="b22" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 22" data-ok="[&quot;strong&quot;, &quot;stronger&quot;]" style="width:9ch"> ever since Umar became Muslim.”</li>
+<li>Suhaib said that after Umar's Islam, they could do <input class="blank" id="b23" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 23" data-ok="[&quot;tawaf&quot;, &quot;tawaaf&quot;, &quot;tawaf&quot;]" style="width:8ch"> (walk around the Ka'bah) freely.</li>
+<li>Umar is known as al-<input class="blank" id="b24" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 24" data-ok="[&quot;faruq&quot;, &quot;farooq&quot;, &quot;farouq&quot;, &quot;farouque&quot;, &quot;faruk&quot;, &quot;farook&quot;]" style="width:8ch">: the one who separates truth from falsehood.</li>
+<li>Quraysh saw that hurting the Muslims was not working anymore. So next, they tried to tempt the Prophet <span class="pbuh">ﷺ</span> with <input class="blank" id="b25" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 25" data-ok="[&quot;wealth&quot;, &quot;money&quot;, &quot;riches&quot;]" style="width:9ch"> to make him stop.</li>
+</ol></section>
+<section class="part"><h2>Part 4: Choose the Best Answer</h2><ol class="items" start="21">
+<li><span>Why did Hamzah first get angry with Abu Jahl?</span><div class="mc" id="mc0" data-ok="[&quot;1&quot;]"><label class="opt"><input type="radio" name="mc0" value="0"> <span>a) Abu Jahl took his hunting bow.</span></label><label class="opt"><input type="radio" name="mc0" value="1"> <span>b) Abu Jahl had insulted and hurt his nephew.</span></label><label class="opt"><input type="radio" name="mc0" value="2"> <span>c) Abu Jahl would not let him into the Ka'bah.</span></label></div></li>
+<li><span>Why was it such big news when Umar became Muslim?</span><div class="mc" id="mc1" data-ok="[&quot;2&quot;]"><label class="opt"><input type="radio" name="mc1" value="0"> <span>a) He was very rich.</span></label><label class="opt"><input type="radio" name="mc1" value="1"> <span>b) He was the Prophet <span class="pbuh">ﷺ</span>'s uncle.</span></label><label class="opt"><input type="radio" name="mc1" value="2"> <span>c) He was brave and feared, and he had been an enemy of Islam.</span></label></div></li>
+<li><span>What changed for the Muslims after Umar became Muslim?</span><div class="mc" id="mc2" data-ok="[&quot;0&quot;]"><label class="opt"><input type="radio" name="mc2" value="0"> <span>a) They prayed openly at the Ka'bah.</span></label><label class="opt"><input type="radio" name="mc2" value="1"> <span>b) They stopped praying.</span></label><label class="opt"><input type="radio" name="mc2" value="2"> <span>c) They all moved to Madinah.</span></label></div></li>
+</ol></section>
+<section class="part"><h2>Part 5: Who Said It?</h2><p class="hint">Choose the letter of the words each person said.</p><div class="quotes">
+<div><b>A.</b> “Nobody will harm him. I protect him.”</div><div><b>B.</b> “Leave him alone. I did insult his nephew badly.”</div><div><b>C.</b> “We have been strong ever since Umar became Muslim.”</div><div><b>D.</b> “O Allah, give strength to Islam through Umar or Abu Jahl.”</div><div><b>E.</b> “I follow his religion too!”</div></div><div class="order">
+<label class="ord"><select id="m0" class="blank sel" data-ok='["e"]' aria-label="Letter for Hamzah"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span>24. Hamzah</span></label>
+<label class="ord"><select id="m1" class="blank sel" data-ok='["d"]' aria-label="Letter for The Prophet ﷺ"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span>25. The Prophet <span class="pbuh">ﷺ</span></span></label>
+<label class="ord"><select id="m2" class="blank sel" data-ok='["b"]' aria-label="Letter for Abu Jahl"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span>26. Abu Jahl</span></label>
+<label class="ord"><select id="m3" class="blank sel" data-ok='["a"]' aria-label="Letter for Al-As ibn Wa&#x27;il"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span>27. Al-As ibn Wa'il</span></label>
+<label class="ord"><select id="m4" class="blank sel" data-ok='["c"]' aria-label="Letter for Ibn Mas&#x27;ud"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span>28. Ibn Mas'ud</span></label>
+</div></section>
+<section class="part"><h2>Part 6: Put the Story in Order</h2><p class="hint">Choose 1 for what happened first, up to 4 for what happened last.</p><div class="order">
+<label class="ord"><select id="o0" class="blank sel" data-ok='["3"]' aria-label="Order for event 1"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>Three days later, Umar becomes Muslim.</span></label>
+<label class="ord"><select id="o1" class="blank sel" data-ok='["1"]' aria-label="Order for event 2"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>Abu Jahl insults the Prophet <span class="pbuh">ﷺ</span> near the hill of Safa.</span></label>
+<label class="ord"><select id="o2" class="blank sel" data-ok='["4"]' aria-label="Order for event 3"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>The Muslims pray openly at the Ka'bah.</span></label>
+<label class="ord"><select id="o3" class="blank sel" data-ok='["2"]' aria-label="Order for event 4"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>Hamzah tells Abu Jahl, “I follow his religion too!”</span></label>
+</div></section>
+<section class="part"><h2>Think and Write</h2>
+<p>The Prophet <span class="pbuh">ﷺ</span> made du'a for Islam to become strong, and Allah answered it. What is one thing you will make du'a for this week?</p><textarea id="think0" class="think" rows="3" placeholder="Write your answer here…"></textarea>
+<p>Hamzah stood up for his nephew when someone was mean to him. How can YOU stand up for someone who is being treated unfairly, in a kind and safe way?</p><textarea id="think1" class="think" rows="3" placeholder="Write your answer here…"></textarea>
+</section>
+<p class="src">Source: al-Mubarakpuri, The Sealed Nectar, pp. 68–72</p>
+</main>
+<div class="bar" role="region" aria-label="Check answers">
+  <span class="progress" id="progress"></span>
+  <button class="btn-main" id="check" type="button">Check my answers</button>
+  <button class="btn-ghost" id="clear" type="button">Start over</button>
+  <span id="confirm" hidden><button class="btn-main" id="yes" type="button">Yes, erase everything</button> <button class="btn-ghost" id="no" type="button">Keep my work</button></span>
+  <span class="status" id="status" aria-live="polite"></span>
+</div>
+
+<script>
+(function () {
+  var KEY = "hamzah-umar-notes-v1";
+  var fields = Array.prototype.slice.call(document.querySelectorAll(".blank"));
+  var extra = [document.getElementById("student-name")].concat(Array.prototype.slice.call(document.querySelectorAll("textarea")));
+  var mcs = Array.prototype.slice.call(document.querySelectorAll(".mc"));
+  mcs.forEach(function (m) {
+    Object.defineProperty(m, "value", {
+      get: function () { var r = m.querySelector("input:checked"); return r ? r.value : ""; },
+      set: function (v) { m.querySelectorAll("input").forEach(function (r) { r.checked = (r.value === v); }); }
+    });
+  });
+  fields = fields.concat(mcs);
+  var norm = function (s) { return (s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); };
+
+  function save() {
+    var d = {};
+    fields.concat(extra).forEach(function (f) { d[f.id] = f.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  function load() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!d) return;
+    fields.concat(extra).forEach(function (f) { if (d[f.id] != null) f.value = d[f.id]; });
+  }
+  function isRight(f) {
+    var ok = JSON.parse(f.dataset.ok).map(norm);
+    return ok.indexOf(norm(f.value)) >= 0;
+  }
+  function updateBanks() {
+    document.querySelectorAll(".part").forEach(function (sec) {
+      var vals = Array.prototype.map.call(sec.querySelectorAll("input.blank"), function (f) { return norm(f.value); });
+      sec.querySelectorAll(".chip").forEach(function (c) {
+        c.classList.toggle("used", vals.indexOf(norm(c.dataset.word)) >= 0);
+      });
+    });
+  }
+  function updateProgress() {
+    var filled = fields.filter(function (f) { return f.value.trim() !== ""; }).length;
+    document.getElementById("progress").textContent = filled + " of " + fields.length + " filled in";
+  }
+  fields.concat(extra).forEach(function (f) {
+    function onChange() { f.classList.remove("right", "wrong"); save(); updateBanks(); updateProgress(); }
+    f.addEventListener("input", onChange); f.addEventListener("change", onChange);
+  });
+
+  var status = document.getElementById("status");
+  document.getElementById("check").addEventListener("click", function () {
+    var right = 0, empty = 0;
+    fields.forEach(function (f) {
+      f.classList.remove("right", "wrong");
+      if (f.value.trim() === "") { empty++; return; }
+      if (isRight(f)) { right++; f.classList.add("right"); } else f.classList.add("wrong");
+    });
+    var wrong = fields.length - right - empty;
+    if (right === fields.length) { status.textContent = "All " + right + " correct. MashaAllah, great work!"; status.className = "status good"; }
+    else {
+      var bits = [right + " of " + fields.length + " correct"];
+      if (wrong) bits.push(wrong + " to fix");
+      if (empty) bits.push(empty + " still empty");
+      status.textContent = bits.join(" · ");
+      status.className = "status fix";
+      var first = fields.filter(function (f) { return !f.classList.contains("right"); })[0];
+      if (first) { (first.querySelector("input") || first).focus(); }
+    }
+  });
+
+  var confirmBox = document.getElementById("confirm"), clearBtn = document.getElementById("clear");
+  clearBtn.addEventListener("click", function () { confirmBox.hidden = false; clearBtn.hidden = true; });
+  document.getElementById("no").addEventListener("click", function () { confirmBox.hidden = true; clearBtn.hidden = false; });
+  document.getElementById("yes").addEventListener("click", function () {
+    fields.concat(extra).forEach(function (f) { f.value = ""; f.classList.remove("right", "wrong"); });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    confirmBox.hidden = true; clearBtn.hidden = false; status.textContent = "";
+    updateBanks(); updateProgress();
+  });
+
+  load(); updateBanks(); updateProgress();
+})();
+</script>
+
+</body>
+</html>
