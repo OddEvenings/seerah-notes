@@ -5,5 +5,6 @@ Interactive guided notes on the life of the Prophet ﷺ that students fill in wh
 | Page | Topic |
 |---|---|
 | `web/hamzah-umar.html` | Hamzah and Umar accept Islam, and the Muslims pray openly at the Ka'bah |
+| `web/boycott-year-of-grief.html` | The boycott in Shi'b Abi Talib, and the Year of Grief (Abu Talib and Khadijah pass away) |
 
 Sources: *The Sealed Nectar* (al-Mubarakpuri) and *Zad al-Ma'ad* (Ibn al-Qayyim), authentic reports only. Answer keys are kept privately by the teacher and are not in this repository.
