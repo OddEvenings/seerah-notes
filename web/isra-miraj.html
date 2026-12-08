@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isra and Mi'raj Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&family=Amiri&display=swap">
+<style>/* Layout: one calm reading column like a worksheet, green section bands, gold word banks, a sticky check bar at the bottom */
+:root {
+  --bg: #f5f8f6; --paper: #ffffff; --ink: #1d2a26; --muted: #5b6b66; --line: #cfdcd6;
+  --accent: #2f6f5e; --accent-ink: #ffffff; --gold: #c98f1f; --gold-bg: #fff7e6;
+  --good: #1f8a4c; --good-bg: #e6f6ec; --fix: #c2560f; --fix-bg: #fff0e3;
+  --display: "Fredoka", "Trebuchet MS", sans-serif;
+  --body: "Andika", "Segoe UI", system-ui, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121916; --paper: #1a2420; --ink: #e5eeea; --muted: #9db0a9; --line: #33443e;
+  --accent: #5cb39a; --accent-ink: #0d1613; --gold: #e2b04f; --gold-bg: #2a2416;
+  --good: #5fd08f; --good-bg: #16301f; --fix: #f0995a; --fix-bg: #33210f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121916; --paper: #1a2420; --ink: #e5eeea; --muted: #9db0a9; --line: #33443e;
+  --accent: #5cb39a; --accent-ink: #0d1613; --gold: #e2b04f; --gold-bg: #2a2416;
+  --good: #5fd08f; --good-bg: #16301f; --fix: #f0995a; --fix-bg: #33210f; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.9; margin: 0; padding-inline: 16px; padding-block: 24px 120px }
+.sheet { max-width: 46rem; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 4vw, 36px) }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: end; border-bottom: 3px solid var(--accent); padding-bottom: 12px }
+h1 { font-family: var(--display); font-weight: 600; color: var(--accent); font-size: clamp(1.8rem, 5vw, 2.3rem); line-height: 1.1; margin: 0; text-wrap: balance }
+.sub { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0 }
+.name { display: flex; gap: 8px; align-items: center; font-weight: 700 }
+.name input { font: inherit; font-weight: 400; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); width: 12rem; max-width: 60vw; padding: 2px 4px }
+.intro { color: var(--muted); font-size: 1rem; margin: 14px 0 0 }
+.pbuh { font-family: var(--arabic); font-size: 1.2em; line-height: 1 }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--accent-ink); background: var(--accent); border-radius: 8px; padding: 4px 14px; margin: 28px 0 10px; line-height: 1.5 }
+.bank { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; border: 2px dashed var(--gold); background: var(--gold-bg); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; line-height: 1.4 }
+.bank-label { font-weight: 700; margin-right: 4px }
+.chip { padding: 1px 10px; border-radius: 999px; border: 1px solid var(--gold); font-size: 1rem; transition: opacity .2s }
+.chip.used { opacity: .45; text-decoration: line-through }
+ol.items { padding-left: 1.8rem; margin: 0; display: grid; gap: 10px }
+ol.items li::marker { font-family: var(--display); color: var(--accent); font-weight: 600 }
+input.blank { font: inherit; font-weight: 700; color: var(--accent); background: transparent; border: 0; border-bottom: 2px solid var(--ink); border-radius: 4px 4px 0 0; padding: 0 4px; margin: 0 3px; text-align: center; max-width: 100%; transition: background .2s }
+input.blank:focus, .name input:focus, textarea:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 2px }
+.blank.right { background: var(--good-bg); border-bottom-color: var(--good); color: var(--good) }
+.blank.wrong { background: var(--fix-bg); border-bottom-color: var(--fix); color: var(--fix) }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 8px }
+.stage { border: 2px solid var(--accent); border-radius: 10px; padding: 6px 10px; line-height: 1.7; min-width: 0 }
+.stage .num { display: block; font-family: var(--display); font-weight: 600; color: var(--accent) }
+.hint { color: var(--muted); font-size: 1rem; margin: 0 0 6px }
+.order { display: grid; gap: 8px }
+.ord { display: flex; gap: 12px; align-items: center; line-height: 1.5 }
+select.sel { font: inherit; font-weight: 700; color: var(--accent); background: var(--paper); border: 2px solid var(--ink); border-radius: 8px; padding: 2px 6px; flex: none }
+select.sel.right { background: var(--good-bg); border-color: var(--good) }
+select.sel.wrong { background: var(--fix-bg); border-color: var(--fix) }
+textarea { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; line-height: 1.6; resize: vertical }
+.src { color: var(--muted); font-size: .9rem; text-align: center; margin: 28px 0 0 }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center }
+.bar button { font-family: var(--display); font-weight: 600; font-size: 1.05rem; border-radius: 999px; padding: 8px 20px; cursor: pointer; border: 2px solid var(--accent) }
+.btn-main { background: var(--accent); color: var(--accent-ink) }
+.btn-ghost { background: transparent; color: var(--accent) }
+.bar button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.status { font-weight: 700; min-width: 0; text-align: center }
+.status.good { color: var(--good) } .status.fix { color: var(--fix) }
+.progress { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+.mc { display: grid; gap: 6px; margin-top: 6px }
+.opt { display: flex; gap: 10px; align-items: center; border: 2px solid var(--line); border-radius: 10px; padding: 4px 12px; line-height: 1.5; cursor: pointer }
+.opt input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none }
+.opt:has(input:checked) { border-color: var(--accent) }
+.mc.right .opt:has(input:checked) { background: var(--good-bg); border-color: var(--good); color: var(--good) }
+.mc.wrong .opt:has(input:checked) { background: var(--fix-bg); border-color: var(--fix); color: var(--fix) }
+.quotes { display: grid; gap: 4px; border: 2px dashed var(--gold); background: var(--gold-bg); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; line-height: 1.5 }
+textarea.think { margin-bottom: 12px }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Al-Isra wal-Mi'raj</h1>
+      <p class="sub">Guided Notes · The Night Journey, the rise through the heavens, and the gift of the five daily prayers</p>
+    </div>
+    <label class="name" for="student-name">Name <input id="student-name" type="text" autocomplete="off"></label>
+  </header>
+  <p class="intro">Type your answer in each blank. Use the word bank to help you. When you finish, press <b>Check my answers</b>. Green means correct. Orange means try again. <span class="pbuh">ﷺ</span> means “peace and blessings of Allah be upon him.”</p>
+<section class="part"><h2>Part 1: The Night Journey (al-Isra)</h2><div class="bank"><span class="bank-label">Word bank</span><span class="chip" data-word="Aqsa">Aqsa</span><span class="chip" data-word="Zamzam">Zamzam</span><span class="chip" data-word="Buraq">Buraq</span><span class="chip" data-word="date">date</span><span class="chip" data-word="night">night</span><span class="chip" data-word="body">body</span><span class="chip" data-word="Hijrah">Hijrah</span><span class="chip" data-word="Isra">Isra</span><span class="chip" data-word="Jibril">Jibril</span></div><ol class="items" start="1">
+<li>Al-Isra means the <input class="blank" id="b1" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 1" data-ok="[&quot;night&quot;]" style="width:8ch"> journey. In one night, Allah took the Prophet <span class="pbuh">ﷺ</span> from al-Masjid al-Haram in Makkah to al-Masjid al-<input class="blank" id="b2" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 2" data-ok="[&quot;aqsa&quot;, &quot;aqsaa&quot;]" style="width:7ch"> in Jerusalem.</li>
+<li>Allah tells us about it in the first ayah of Surah al-<input class="blank" id="b3" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 3" data-ok="[&quot;isra&quot;, &quot;israa&quot;, &quot;isra&quot;]" style="width:7ch"> (17:1).</li>
+<li>It happened about one year before the <input class="blank" id="b4" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 4" data-ok="[&quot;hijrah&quot;, &quot;hijra&quot;]" style="width:9ch"> to Madinah.</li>
+<li>No one knows the exact <input class="blank" id="b5" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 5" data-ok="[&quot;date&quot;, &quot;night&quot;, &quot;day&quot;]" style="width:7ch"> for sure, and the Sahabah did not make a special celebration for it.</li>
+<li>Before the journey, the angel <input class="blank" id="b6" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 6" data-ok="[&quot;jibril&quot;, &quot;jibreel&quot;, &quot;gabriel&quot;, &quot;jibrail&quot;]" style="width:9ch"> washed the Prophet's heart with <input class="blank" id="b7" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 7" data-ok="[&quot;zamzam&quot;]" style="width:9ch"> water.</li>
+<li>The Prophet <span class="pbuh">ﷺ</span> rode a special white animal called al-<input class="blank" id="b8" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 8" data-ok="[&quot;buraq&quot;]" style="width:8ch">.</li>
+<li>He went with his <input class="blank" id="b9" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 9" data-ok="[&quot;body&quot;]" style="width:7ch"> and soul. It was not just a dream.</li>
+</ol></section>
+<section class="part"><h2>Part 2: At Masjid al-Aqsa</h2><div class="bank"><span class="bank-label">Word bank</span><span class="chip" data-word="Fitrah">Fitrah</span><span class="chip" data-word="milk">milk</span><span class="chip" data-word="ring">ring</span><span class="chip" data-word="led">led</span></div><ol class="items" start="8">
+<li>At Masjid al-Aqsa, he tied al-Buraq to a <input class="blank" id="b10" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 10" data-ok="[&quot;ring&quot;]" style="width:7ch"> at the gate of the masjid.</li>
+<li>Then the Prophet <span class="pbuh">ﷺ</span> <input class="blank" id="b11" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 11" data-ok="[&quot;led&quot;]" style="width:6ch"> all the Prophets in prayer. He was their imam!</li>
+<li>He was offered two cups, one of milk and one of wine. He chose the <input class="blank" id="b12" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 12" data-ok="[&quot;milk&quot;]" style="width:7ch">.</li>
+<li>The angel said, “You have chosen al-<input class="blank" id="b13" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 13" data-ok="[&quot;fitrah&quot;, &quot;fitra&quot;]" style="width:9ch">,” the pure, natural way that Allah made us on.</li>
+</ol></section>
+<section class="part"><h2>Part 3: Up Through the Heavens (al-Mi&#x27;raj)</h2><div class="bank"><span class="bank-label">Word bank</span><span class="chip" data-word="gate">gate</span><span class="chip" data-word="70,000">70,000</span><span class="chip" data-word="heavens">heavens</span><span class="chip" data-word="up">up</span><span class="chip" data-word="Muntaha">Muntaha</span><span class="chip" data-word="Muhammad">Muhammad</span><span class="chip" data-word="salam">salam</span><span class="chip" data-word="Euphrates">Euphrates</span></div><ol class="items" start="12">
+<li>Al-Mi'raj means going <input class="blank" id="b14" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 14" data-ok="[&quot;up&quot;, &quot;upward&quot;, &quot;ascension&quot;]" style="width:6ch">. Jibril took the Prophet <span class="pbuh">ﷺ</span> up through the seven <input class="blank" id="b15" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 15" data-ok="[&quot;heavens&quot;, &quot;skies&quot;, &quot;heaven&quot;]" style="width:10ch">.</li>
+<li>At each heaven, Jibril asked the angels to open the <input class="blank" id="b16" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 16" data-ok="[&quot;gate&quot;, &quot;door&quot;, &quot;doors&quot;, &quot;gates&quot;]" style="width:7ch">.</li>
+<li>The angels asked, “Who is with you?” Jibril answered, “<input class="blank" id="b17" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 17" data-ok="[&quot;muhammad&quot;, &quot;muhammed&quot;, &quot;mohammad&quot;]" style="width:11ch">.” They said, “Welcome!”</li>
+<li>In each heaven he met Prophets. They gave <input class="blank" id="b18" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 18" data-ok="[&quot;salam&quot;, &quot;salaam&quot;, &quot;greetings&quot;]" style="width:8ch"> back to him and believed in him.</li>
+<li>He saw the sources of two rivers, the Nile and the <input class="blank" id="b19" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 19" data-ok="[&quot;euphrates&quot;]" style="width:12ch">.</li>
+<li>He reached Sidrat al-<input class="blank" id="b20" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 20" data-ok="[&quot;muntaha&quot;, &quot;muntahaa&quot;]" style="width:10ch">, the great lote tree at the very end of the seventh heaven.</li>
+<li>He saw al-Bait al-Ma'mur. Every day <input class="blank" id="b21" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 21" data-ok="[&quot;70000&quot;, &quot;70000&quot;, &quot;seventythousand&quot;]" style="width:9ch"> angels pray there, and they never get another turn.</li>
+</ol></section>
+<section class="part"><h2>Part 4: The Gift of the Five Daily Prayers</h2><div class="bank"><span class="bank-label">Word bank</span><span class="chip" data-word="ten">ten</span><span class="chip" data-word="lighter">lighter</span><span class="chip" data-word="Dhuhr">Dhuhr</span><span class="chip" data-word="Musa">Musa</span><span class="chip" data-word="Maghrib">Maghrib</span><span class="chip" data-word="shy">shy</span><span class="chip" data-word="five">five</span><span class="chip" data-word="fard">fard</span><span class="chip" data-word="fifty">fifty</span></div><ol class="items" start="19">
+<li>Above the heavens, Allah gave the Prophet <span class="pbuh">ﷺ</span> a gift for us: <input class="blank" id="b22" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 22" data-ok="[&quot;fifty&quot;, &quot;50&quot;]" style="width:8ch"> prayers every day and night.</li>
+<li>On the way down, Prophet <input class="blank" id="b23" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 23" data-ok="[&quot;musa&quot;, &quot;moses&quot;, &quot;musaa&quot;]" style="width:7ch"> said, “Your followers cannot do that. Go back and ask your Lord to make it lighter.”</li>
+<li>The Prophet <span class="pbuh">ﷺ</span> went back again and again, and Allah made it <input class="blank" id="b24" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 24" data-ok="[&quot;lighter&quot;, &quot;easier&quot;, &quot;less&quot;]" style="width:10ch"> each time.</li>
+<li>In the end, there were only <input class="blank" id="b25" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 25" data-ok="[&quot;five&quot;, &quot;5&quot;]" style="width:7ch"> prayers.</li>
+<li>Musa told him to ask again, but the Prophet <span class="pbuh">ﷺ</span> said he felt too <input class="blank" id="b26" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 26" data-ok="[&quot;shy&quot;, &quot;embarrassed&quot;]" style="width:6ch"> to keep asking his Lord.</li>
+<li>Allah said every good deed gets <input class="blank" id="b27" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 27" data-ok="[&quot;ten&quot;, &quot;10&quot;]" style="width:6ch"> times the reward. So we pray five, but get the reward of fifty!</li>
+<li>The Prophet <span class="pbuh">ﷺ</span> already prayed before this night, but on this night the five prayers were made <input class="blank" id="b28" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 28" data-ok="[&quot;fard&quot;, &quot;fardh&quot;, &quot;obligatory&quot;, &quot;required&quot;, &quot;amust&quot;]" style="width:7ch"> (a must) for every Muslim.</li>
+<li>The five daily prayers are Fajr, <input class="blank" id="b29" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 29" data-ok="[&quot;dhuhr&quot;, &quot;zuhr&quot;, &quot;duhr&quot;, &quot;dhuhur&quot;, &quot;thuhr&quot;]" style="width:8ch">, Asr, <input class="blank" id="b30" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 30" data-ok="[&quot;maghrib&quot;, &quot;magrib&quot;]" style="width:10ch"> and Isha.</li>
+</ol></section>
+<section class="part"><h2>Part 5: Back in Makkah</h2><div class="bank"><span class="bank-label">Word bank</span><span class="chip" data-word="caravans">caravans</span><span class="chip" data-word="laughed">laughed</span><span class="chip" data-word="exactly">exactly</span><span class="chip" data-word="signs">signs</span><span class="chip" data-word="Siddiq">Siddiq</span></div><ol class="items" start="27">
+<li>The next morning, the Prophet <span class="pbuh">ﷺ</span> told the people. Quraysh <input class="blank" id="b31" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 31" data-ok="[&quot;laughed&quot;, &quot;mocked&quot;, &quot;joked&quot;]" style="width:10ch"> at him and did not believe.</li>
+<li>They asked him to describe Masjid al-Aqsa. He had never been there before, but he described it <input class="blank" id="b32" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 32" data-ok="[&quot;exactly&quot;, &quot;correctly&quot;, &quot;perfectly&quot;]" style="width:10ch">.</li>
+<li>He also told them news about their <input class="blank" id="b33" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 33" data-ok="[&quot;caravans&quot;, &quot;camels&quot;, &quot;caravan&quot;]" style="width:11ch"> that were coming back on the road.</li>
+<li>When they told Abu Bakr, he said, “Yes, I believe it!” From then on he was called as-<input class="blank" id="b34" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 34" data-ok="[&quot;siddiq&quot;, &quot;siddeeq&quot;, &quot;sideeq&quot;, &quot;sidiq&quot;]" style="width:9ch">, the one who always believes the truth.</li>
+<li>Allah took the Prophet <span class="pbuh">ﷺ</span> on this journey to show him some of His great <input class="blank" id="b35" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Blank 35" data-ok="[&quot;signs&quot;, &quot;ayat&quot;, &quot;ayaat&quot;, &quot;sign&quot;]" style="width:8ch"> (17:1).</li>
+</ol></section>
+<section class="part"><h2>Part 6: Choose the Best Answer</h2><ol class="items" start="32">
+<li><span>What does al-Isra mean?</span><div class="mc" id="mc0" data-ok="[&quot;1&quot;]"><label class="opt"><input type="radio" name="mc0" value="0"> <span>a) the journey up through the heavens</span></label><label class="opt"><input type="radio" name="mc0" value="1"> <span>b) the night journey from Makkah to Jerusalem</span></label><label class="opt"><input type="radio" name="mc0" value="2"> <span>c) the move to Madinah</span></label></div></li>
+<li><span>How many prayers did Allah first give?</span><div class="mc" id="mc1" data-ok="[&quot;0&quot;]"><label class="opt"><input type="radio" name="mc1" value="0"> <span>a) fifty</span></label><label class="opt"><input type="radio" name="mc1" value="1"> <span>b) ten</span></label><label class="opt"><input type="radio" name="mc1" value="2"> <span>c) five</span></label></div></li>
+<li><span>Why did Musa tell him to go back and ask again?</span><div class="mc" id="mc2" data-ok="[&quot;1&quot;]"><label class="opt"><input type="radio" name="mc2" value="0"> <span>a) He wanted to see Allah too.</span></label><label class="opt"><input type="radio" name="mc2" value="1"> <span>b) He thought the people could not do so many prayers.</span></label><label class="opt"><input type="radio" name="mc2" value="2"> <span>c) He wanted more prayers.</span></label></div></li>
+<li><span>What title did Abu Bakr get after he believed the Prophet <span class="pbuh">ﷺ</span> right away?</span><div class="mc" id="mc3" data-ok="[&quot;2&quot;]"><label class="opt"><input type="radio" name="mc3" value="0"> <span>a) al-Amin</span></label><label class="opt"><input type="radio" name="mc3" value="1"> <span>b) al-Faruq</span></label><label class="opt"><input type="radio" name="mc3" value="2"> <span>c) as-Siddiq</span></label></div></li>
+</ol></section>
+<section class="part"><h2>Part 7: Who Said It?</h2><p class="hint">Choose the letter of the words each person said.</p><div class="quotes">
+<div><b>A.</b> “Who is with you?”</div><div><b>B.</b> “Welcome, O my son!”</div><div><b>C.</b> “Your followers cannot do that. Go back and ask your Lord to make it lighter.”</div><div><b>D.</b> “I feel shy to keep asking my Lord.”</div><div><b>E.</b> “You have chosen al-Fitrah.”</div><div><b>F.</b> “Yes, I believe it!”</div></div><div class="order">
+<label class="ord"><select id="m0" class="blank sel" data-ok='["c"]' aria-label="Letter for Prophet Musa"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span>36. Prophet Musa</span></label>
+<label class="ord"><select id="m1" class="blank sel" data-ok='["f"]' aria-label="Letter for Abu Bakr"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span>37. Abu Bakr</span></label>
+<label class="ord"><select id="m2" class="blank sel" data-ok='["e"]' aria-label="Letter for The angel, after the cups"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span>38. The angel, after the cups</span></label>
+<label class="ord"><select id="m3" class="blank sel" data-ok='["a"]' aria-label="Letter for The angels at the gates"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span>39. The angels at the gates</span></label>
+<label class="ord"><select id="m4" class="blank sel" data-ok='["d"]' aria-label="Letter for The Prophet ﷺ"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span>40. The Prophet <span class="pbuh">ﷺ</span></span></label>
+<label class="ord"><select id="m5" class="blank sel" data-ok='["b"]' aria-label="Letter for Prophet Adam"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span>41. Prophet Adam</span></label>
+</div></section>
+<section class="part"><h2>Part 8: Which Heaven?</h2><p class="hint">Choose the number of the heaven where the Prophet <span class="pbuh">ﷺ</span> met each Prophet.</p><div class="order">
+<label class="ord"><select id="h0" class="blank sel" data-ok='["7"]' aria-label="Heaven for Ibrahim (Abraham)"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><span>Ibrahim (Abraham)</span></label>
+<label class="ord"><select id="h1" class="blank sel" data-ok='["1"]' aria-label="Heaven for Adam"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><span>Adam</span></label>
+<label class="ord"><select id="h2" class="blank sel" data-ok='["4"]' aria-label="Heaven for Idris (Enoch)"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><span>Idris (Enoch)</span></label>
+<label class="ord"><select id="h3" class="blank sel" data-ok='["6"]' aria-label="Heaven for Musa (Moses)"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><span>Musa (Moses)</span></label>
+<label class="ord"><select id="h4" class="blank sel" data-ok='["2"]' aria-label="Heaven for Isa (Jesus) and Yahya (John)"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><span>Isa (Jesus) and Yahya (John)</span></label>
+<label class="ord"><select id="h5" class="blank sel" data-ok='["5"]' aria-label="Heaven for Harun (Aaron)"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><span>Harun (Aaron)</span></label>
+<label class="ord"><select id="h6" class="blank sel" data-ok='["3"]' aria-label="Heaven for Yusuf (Joseph)"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><span>Yusuf (Joseph)</span></label>
+</div></section>
+<section class="part"><h2>Part 9: Put the Story in Order</h2><p class="hint">Choose 1 for what happened first, up to 6 for what happened last.</p><div class="order">
+<label class="ord"><select id="o0" class="blank sel" data-ok='["4"]' aria-label="Order for event 1"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><span>Allah gives fifty prayers.</span></label>
+<label class="ord"><select id="o1" class="blank sel" data-ok='["2"]' aria-label="Order for event 2"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><span>He leads the Prophets in prayer at Masjid al-Aqsa.</span></label>
+<label class="ord"><select id="o2" class="blank sel" data-ok='["6"]' aria-label="Order for event 3"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><span>Abu Bakr says, “Yes, I believe it!”</span></label>
+<label class="ord"><select id="o3" class="blank sel" data-ok='["1"]' aria-label="Order for event 4"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><span>He rides al-Buraq from Makkah to Jerusalem.</span></label>
+<label class="ord"><select id="o4" class="blank sel" data-ok='["5"]' aria-label="Order for event 5"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><span>The prayers become five.</span></label>
+<label class="ord"><select id="o5" class="blank sel" data-ok='["3"]' aria-label="Order for event 6"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><span>He goes up through the seven heavens.</span></label>
+</div></section>
+<section class="part"><h2>Think and Write</h2>
+<p>Allah gave us the five daily prayers as a gift, high above the seven heavens. How can you take care of this gift every day?</p><textarea id="think0" class="think" rows="3" placeholder="Write your answer here…"></textarea>
+<p>Abu Bakr believed the Prophet <span class="pbuh">ﷺ</span> right away, even when others laughed. Why is it good to trust what Allah and His Messenger tell us, even when we cannot see it?</p><textarea id="think1" class="think" rows="3" placeholder="Write your answer here…"></textarea>
+</section>
+<p class="src">Sources: al-Mubarakpuri, The Sealed Nectar, pp. 50, 89–91 · Ibn al-Qayyim, Zad al-Ma'ad, Vol. 1, pp. 47, 71–74, 117–122, 159</p>
+</main>
+<div class="bar" role="region" aria-label="Check answers">
+  <span class="progress" id="progress"></span>
+  <button class="btn-main" id="check" type="button">Check my answers</button>
+  <button class="btn-ghost" id="clear" type="button">Start over</button>
+  <span id="confirm" hidden><button class="btn-main" id="yes" type="button">Yes, erase everything</button> <button class="btn-ghost" id="no" type="button">Keep my work</button></span>
+  <span class="status" id="status" aria-live="polite"></span>
+</div>
+
+<script>
+(function () {
+  var KEY = "isra-miraj-notes-v1";
+  var fields = Array.prototype.slice.call(document.querySelectorAll(".blank"));
+  var extra = [document.getElementById("student-name")].concat(Array.prototype.slice.call(document.querySelectorAll("textarea")));
+  var mcs = Array.prototype.slice.call(document.querySelectorAll(".mc"));
+  mcs.forEach(function (m) {
+    Object.defineProperty(m, "value", {
+      get: function () { var r = m.querySelector("input:checked"); return r ? r.value : ""; },
+      set: function (v) { m.querySelectorAll("input").forEach(function (r) { r.checked = (r.value === v); }); }
+    });
+  });
+  fields = fields.concat(mcs);
+  var norm = function (s) { return (s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); };
+
+  function save() {
+    var d = {};
+    fields.concat(extra).forEach(function (f) { d[f.id] = f.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  function load() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!d) return;
+    fields.concat(extra).forEach(function (f) { if (d[f.id] != null) f.value = d[f.id]; });
+  }
+  function isRight(f) {
+    var ok = JSON.parse(f.dataset.ok).map(norm);
+    return ok.indexOf(norm(f.value)) >= 0;
+  }
+  function updateBanks() {
+    document.querySelectorAll(".part").forEach(function (sec) {
+      var vals = Array.prototype.map.call(sec.querySelectorAll("input.blank"), function (f) { return norm(f.value); });
+      sec.querySelectorAll(".chip").forEach(function (c) {
+        c.classList.toggle("used", vals.indexOf(norm(c.dataset.word)) >= 0);
+      });
+    });
+  }
+  function updateProgress() {
+    var filled = fields.filter(function (f) { return f.value.trim() !== ""; }).length;
+    document.getElementById("progress").textContent = filled + " of " + fields.length + " filled in";
+  }
+  fields.concat(extra).forEach(function (f) {
+    function onChange() { f.classList.remove("right", "wrong"); save(); updateBanks(); updateProgress(); }
+    f.addEventListener("input", onChange); f.addEventListener("change", onChange);
+  });
+
+  var status = document.getElementById("status");
+  document.getElementById("check").addEventListener("click", function () {
+    var right = 0, empty = 0;
+    fields.forEach(function (f) {
+      f.classList.remove("right", "wrong");
+      if (f.value.trim() === "") { empty++; return; }
+      if (isRight(f)) { right++; f.classList.add("right"); } else f.classList.add("wrong");
+    });
+    var wrong = fields.length - right - empty;
+    if (right === fields.length) { status.textContent = "All " + right + " correct. MashaAllah, great work!"; status.className = "status good"; }
+    else {
+      var bits = [right + " of " + fields.length + " correct"];
+      if (wrong) bits.push(wrong + " to fix");
+      if (empty) bits.push(empty + " still empty");
+      status.textContent = bits.join(" · ");
+      status.className = "status fix";
+      var first = fields.filter(function (f) { return !f.classList.contains("right"); })[0];
+      if (first) { (first.querySelector("input") || first).focus(); }
+    }
+  });
+
+  var confirmBox = document.getElementById("confirm"), clearBtn = document.getElementById("clear");
+  clearBtn.addEventListener("click", function () { confirmBox.hidden = false; clearBtn.hidden = true; });
+  document.getElementById("no").addEventListener("click", function () { confirmBox.hidden = true; clearBtn.hidden = false; });
+  document.getElementById("yes").addEventListener("click", function () {
+    fields.concat(extra).forEach(function (f) { f.value = ""; f.classList.remove("right", "wrong"); });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    confirmBox.hidden = true; clearBtn.hidden = false; status.textContent = "";
+    updateBanks(); updateProgress();
+  });
+
+  load(); updateBanks(); updateProgress();
+})();
+</script>
+
+</body>
+</html>
